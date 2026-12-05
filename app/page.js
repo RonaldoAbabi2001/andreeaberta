@@ -3,42 +3,12 @@ import SpinWheel from './components/SpinWheel'
 import ClientHeaderButton from './components/ClientHeaderButton'
 import SocialIcons from './components/SocialIcons'
 import GalerieGrid from './components/GalerieGrid'
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'NailSalon',
-  name: 'EVOLIS MANI — Andreea Berta',
-  image: 'https://www.andreeaberta.com/icon-512.png',
-  url: 'https://www.andreeaberta.com',
-  telephone: '+40793234142',
-  priceRange: '$$',
-  currenciesAccepted: 'RON',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'B-dul Dacia nr. 6, Bloc E1',
-    addressLocality: 'Piatra Neamț',
-    addressRegion: 'Neamț',
-    postalCode: '610019',
-    addressCountry: 'RO',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: 46.9294, longitude: 26.3706 },
-  areaServed: { '@type': 'City', name: 'Piatra Neamț' },
-  openingHoursSpecification: [{
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    opens: '09:00', closes: '19:00',
-  }],
-  sameAs: [
-    'https://www.instagram.com/andreeaberta.ro',
-    'https://www.tiktok.com/@andreeaberta.ro',
-  ],
-  description: 'Salon de unghii premium în Piatra Neamț — manichiură, unghii cu gel, semipermanent și nail art. Andreea Berta, tehnician onicolog certificat. Programează online.',
-}
+import SalonJsonLd from './components/SalonJsonLd'
 
 export default function Home() {
   return (
     <main style={{ background: '#fff', minHeight: '100vh' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <SalonJsonLd />
 
       {/* Header */}
       <header style={{
@@ -168,6 +138,7 @@ export default function Home() {
         <p style={{ marginTop: '4px' }}>Telefon: <a href="tel:+40793234142" style={{ color: '#9B1B30' }}>0793 234 142</a> · Instagram: @andreeaberta.ro</p>
 
         <SocialIcons marginTop="16px" />
+        <p style={{ marginTop: '8px' }}><Link href="/servicii" style={{ color: '#9B1B30' }}>Servicii și prețuri</Link> · <Link href="/intrebari-frecvente" style={{ color: '#9B1B30' }}>Întrebări frecvente</Link></p>
         <p style={{ marginTop: '8px', fontStyle: 'italic', color: '#bbb' }}>„Clienta nu își amintește cât a costat, ci cum s-a simțit."</p>
         <p style={{ marginTop: '8px' }}>© 2026 Toate drepturile rezervate</p>
       </footer>
