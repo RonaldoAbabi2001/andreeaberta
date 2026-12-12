@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { linkCereReview } from '../lib/reviewText'
 
 const RUBIN = '#9B1B30'
 const AURIU = '#C9A84C'
@@ -227,6 +228,13 @@ export default function RemindereTab({ token }) {
                   <div style={{ textAlign: 'right', flexShrink: 0 }}>
                     <div style={{ fontSize: '11px', color: '#AAA' }}>{m.trimis ? 'Trimis:' : 'Programat:'}</div>
                     <div style={{ fontSize: '12px', color: '#888', marginBottom: '6px' }}>{formatData(m.trimis ? m.trimis_la : m.de_trimis_la)}</div>
+                    {m.telefon && (
+                      <a href={linkCereReview(m.telefon)} target="_blank" rel="noreferrer"
+                        title="Deschide WhatsApp cu mesajul de review gata scris"
+                        style={{ display: 'inline-block', background: `linear-gradient(135deg, ${AURIU}, #B8963E)`, color: 'white', borderRadius: '8px', padding: '5px 12px', fontSize: '12px', fontWeight: 'bold', textDecoration: 'none', fontFamily: 'Georgia, serif', marginBottom: '6px', marginLeft: '6px' }}>
+                        ⭐ Cere review
+                      </a>
+                    )}
                     {eroare && (
                       <button onClick={() => retrimite(m.id)}
                         style={{ background: RUBIN, color: 'white', border: 'none', borderRadius: '8px', padding: '5px 12px', fontSize: '12px', cursor: 'pointer', fontFamily: 'Georgia, serif' }}>

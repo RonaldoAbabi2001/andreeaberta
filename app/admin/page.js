@@ -7,6 +7,7 @@ import MeniuSalonTab from '../components/MeniuSalonTab'
 import MaterialeUtilizate from '../components/MaterialeUtilizate'
 import ExtraServicii from '../components/ExtraServicii'
 import { textAvans } from '../lib/avansText'
+import { linkCereReview } from '../lib/reviewText'
 import { IcoCalendar, IcoClienti, IcoProduse, IcoMeniu, IcoAnalitica, IcoRapoarte, IcoImport, IcoServicii, IcoRepetitiv, IcoAzi, IcoInchide, IcoConcediu, IcoSetari, IcoSms, IcoLimita } from '../components/AdminIcons'
 
 const ZILE = ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm']
@@ -938,10 +939,19 @@ function ClientDrawer({ client, programari, token, onClose, onSaved, produseDB =
                   })()}
                 </div>
 
-                {/* SMS Status */}
-                {smsProgramare.length > 0 && (
+                {/* SMS Status + Cere review (WhatsApp cu mesajul din lib/reviewText.js) */}
+                {(smsProgramare.length > 0 || detailProg.telefon) && (
                   <div style={{ background: 'white', borderRadius: '14px', padding: '16px 18px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-                    <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#AAA', letterSpacing: '1px', marginBottom: '12px' }}>SMS-URI</div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                      <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#AAA', letterSpacing: '1px' }}>SMS-URI</div>
+                      {detailProg.telefon && (
+                        <a href={linkCereReview(detailProg.telefon, waPrefix)} target="_blank" rel="noreferrer"
+                          title="Deschide WhatsApp cu mesajul de review gata scris"
+                          style={{ flexShrink: 0, background: 'linear-gradient(135deg, #C9A84C, #B8963E)', color: 'white', borderRadius: '8px', padding: '6px 10px', fontSize: '11px', fontWeight: 'bold', textDecoration: 'none' }}>
+                          ⭐ Cere review
+                        </a>
+                      )}
+                    </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {smsProgramare.map(sms => {
                         const trimisLa = sms.trimis_la ? new Date(sms.trimis_la) : null
